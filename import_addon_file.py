@@ -1,6 +1,6 @@
+import argparse
 import ast
 import shutil
-import argparse
 from pathlib import Path
 
 parser = argparse.ArgumentParser()
@@ -22,7 +22,8 @@ def main():
     print(from_folders)
     for from_folder in from_folders:
         print(f"{from_folder.name}:")
-        files = [file for file in from_folder.glob("**/*.py") if file.stem != "__init__"]
+        glob_files = list(from_folder.glob("**/*.py")) + list(from_folder.glob("**/*.toml"))
+        files = [file for file in glob_files if file.stem != "__init__"]
         all_files += files
 
         folder = from_folder
@@ -53,7 +54,7 @@ def main():
                     continue
 
                 directory = file.parents[node.level - 1]
-                parts = node.module.split('.')
+                parts = node.module.split(".")
 
                 for subdir in parts[:-1]:
                     directory = directory / subdir
